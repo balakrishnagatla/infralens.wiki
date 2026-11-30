@@ -23,7 +23,7 @@ Pick providers with `providers:` in `infralens.yaml`, `INFRALENS_PROVIDERS=aws,k
 | Reliability | `log_error_spike` | Errors in the last `log_window_minutes` at least `error_spike_ratio`× the baseline |
 | Ownership | missing tags | Resource without the `required_tags` |
 
-Changes come from CloudTrail write events. Options under `provider_options.aws`: `profile`, `log_groups`, `max_log_groups`, `ignore_change_sources`. Required permissions: [`iam_policy.json`](https://github.com/balakrishnagatla/infralens/blob/main/deploy/aws/iam_policy.json).
+Changes come from CloudTrail write events. Options under `provider_options.aws`: `profile`, `log_groups`, `max_log_groups`, `ignore_change_sources`. Required permissions: the [`aws-readonly-role`](https://github.com/balakrishnagatla/infralens-modules/tree/main/modules/aws-readonly-role) module.
 
 ## Kubernetes
 
