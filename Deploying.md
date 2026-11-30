@@ -8,7 +8,7 @@
 - **Daily scan** Lambda triggered by EventBridge Scheduler
 - **Encrypted S3 bucket** for finding history between runs
 - **ECR repository** with immutable tags
-- **Read-only IAM role** from [`iam_policy.json`](https://github.com/balakrishnagatla/infralens/blob/main/deploy/aws/iam_policy.json)
+- **Read-only IAM role** from the [`aws-readonly-role`](https://github.com/balakrishnagatla/infralens-modules/tree/main/modules/aws-readonly-role) module, with an explicit Deny on data reads
 
 ```bash
 cd deploy/aws
