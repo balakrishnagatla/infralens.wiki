@@ -31,7 +31,7 @@ Prompts: `morning_check` (daily walkthrough) and `investigate(service)` (inciden
 ```bash
 claude mcp add infralens -- infralens serve                                  # local, stdio
 claude mcp add --transport http infralens https://<your-host>/mcp \
-  --header "Authorization: Bearer $INFRALENS_API_TOKEN"                     # hosted
+  --header "Authorization: Bearer $INFRALENS_KEY"                           # hosted, a named key
 ```
 
 ## ChatGPT
@@ -45,12 +45,13 @@ Ollama isn't an MCP client itself. Put one in front of it, such as [ollmcp](http
 ## HTTP server
 
 ```bash
-export INFRALENS_API_TOKEN=$(openssl rand -hex 32)
+infralens keys create claude-desktop        # one key per agent or team; shown once (scope: read)
+infralens keys create sre-team --scope state   # can also acknowledge/suppress findings
 infralens serve --http --port 8080          # binds 127.0.0.1 unless --host is given
-curl localhost:8080/healthz                 # no token needed
+curl localhost:8080/healthz                 # no key needed
 ```
 
-Every request to `/mcp` needs `Authorization: Bearer <token>`. The server refuses to start without a token.
+Every request to `/mcp` needs `Authorization: Bearer <key>`. The server refuses to start without a key. The audit log records which key made each call; a client can add `X-Infralens-On-Behalf-Of: <person>` to name the human it acts for. The shared `INFRALENS_API_TOKEN` still works, as a key named `default` with the state scope.
 
 ## Things to ask
 
