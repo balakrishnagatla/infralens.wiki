@@ -30,7 +30,7 @@ INFRALENS_PROVIDERS=aws INFRALENS_REGIONS=us-east-1 infralens scan   # your AWS 
 infralens -p kubernetes scan                                         # your current kubeconfig context
 ```
 
-Use credentials that can only read. For AWS, attach the shipped [read-only IAM policy](https://github.com/balakrishnagatla/infralens/blob/main/deploy/aws/iam_policy.json); for Kubernetes, the [read-only ClusterRole](https://github.com/balakrishnagatla/infralens/blob/main/deploy/kubernetes/rbac.yaml).
+Use credentials that can only read. For AWS, use the [read-only IAM module](https://github.com/balakrishnagatla/infralens-modules/tree/main/modules/aws-readonly-role); for Kubernetes, the [read-only ClusterRole](https://github.com/balakrishnagatla/infralens/blob/main/deploy/kubernetes/rbac.yaml).
 
 ## Install extras
 
